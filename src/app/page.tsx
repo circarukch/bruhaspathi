@@ -7,7 +7,7 @@ export default function Home() {
       <section className="border-b border-line bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="text-sm font-medium tracking-wide text-brand-600 uppercase">Life-science tools · Live classes</p>
+            <p className="text-sm font-medium tracking-[0.14em] text-tagline uppercase">Inspire · Inquire · Innovate</p>
             <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-tight md:text-5xl">
               Molecular biology tools your lab can trust, and classes that explain them.
             </h1>
@@ -20,7 +20,14 @@ export default function Home() {
               <Link href="/classes" className="btn-secondary px-5 py-2.5 text-base">See live classes</Link>
             </div>
           </div>
-          <HeroArt />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-full.webp"
+            alt="Bruhaspathi Institute of Biosciences logo: a teacher seated on a green mat reading a book, above the words Inspire, Inquire, Innovate"
+            width={516}
+            height={520}
+            className="mx-auto w-full max-w-sm"
+          />
         </div>
       </section>
 
@@ -46,16 +53,16 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="grid items-center gap-8 rounded-2xl bg-brand-900 px-8 py-10 text-white md:grid-cols-[1.4fr_1fr]">
+        <div className="grid items-center gap-8 rounded-2xl bg-leaf-800 px-8 py-10 text-white md:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className="text-2xl font-semibold">Live online classes</h2>
-            <p className="mt-2 text-brand-100">
+            <p className="mt-2 text-leaf-100">
               Small-group sessions on molecular biology, genetics and lab data analysis, taught with the same tools. Book
               a seat, join online, and keep the recordings.
             </p>
           </div>
           <div className="md:text-right">
-            <Link href="/classes" className="btn bg-white px-5 py-2.5 text-base text-brand-900 hover:bg-brand-50">View the class plan</Link>
+            <Link href="/classes" className="btn bg-white px-5 py-2.5 text-base text-leaf-800 hover:bg-leaf-50">View the class plan</Link>
           </div>
         </div>
       </section>
@@ -69,26 +76,5 @@ function Feature({ title, text }: { title: string; text: string }) {
       <h3 className="font-semibold">{title}</h3>
       <p className="mt-1 text-sm text-muted">{text}</p>
     </div>
-  );
-}
-
-function HeroArt() {
-  // Decorative double helix built from sine curves
-  const pts = Array.from({ length: 21 }, (_, i) => i);
-  const W = 360;
-  const H = 300;
-  const x = (i: number) => 20 + i * ((W - 40) / 20);
-  const a = (i: number) => H / 2 + Math.sin(i * 0.55) * 90;
-  const b = (i: number) => H / 2 - Math.sin(i * 0.55) * 90;
-  const path = (f: (i: number) => number) => pts.map((i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${f(i).toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-sm" aria-hidden="true">
-      <rect width={W} height={H} rx={24} fill="var(--color-brand-50)" />
-      {pts.map((i) => (
-        <line key={i} x1={x(i)} x2={x(i)} y1={a(i)} y2={b(i)} stroke={i % 2 ? "var(--color-brand-200)" : "#f4b38f"} strokeWidth={3} strokeLinecap="round" />
-      ))}
-      <path d={path(a)} stroke="var(--color-brand-600)" strokeWidth={4} fill="none" strokeLinejoin="round" />
-      <path d={path(b)} stroke="var(--color-brand-900)" strokeWidth={4} fill="none" strokeLinejoin="round" />
-    </svg>
   );
 }

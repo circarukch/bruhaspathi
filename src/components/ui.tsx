@@ -187,9 +187,9 @@ export function NumberInput({
 
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-brand-100 bg-brand-50 px-4 py-3 text-sm">
-      <div className="font-semibold text-brand-900">{title}</div>
-      <div className="mt-1 text-brand-900/80">{children}</div>
+    <div className="rounded-lg border border-leaf-100 bg-leaf-50 px-4 py-3 text-sm">
+      <div className="font-semibold text-leaf-800">{title}</div>
+      <div className="mt-1 text-ink/80">{children}</div>
     </div>
   );
 }

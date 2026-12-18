@@ -7,9 +7,9 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Bruhaspathi — Life-science tools and live classes", template: "%s · Bruhaspathi" },
+  title: { default: "Bruhaspathi Institute of Biosciences — Inspire · Inquire · Innovate", template: "%s · Bruhaspathi Institute of Biosciences" },
   description:
-    "Browser-based molecular biology tools for labs and clinicians: sequence analysis, PCR primer design and qPCR gene expression. Your data never leaves your computer.",
+    "Bruhaspathi Institute of Biosciences: browser-based molecular biology tools for labs and clinicians, and live classes in the biosciences. Sequence analysis, PCR primer design and qPCR gene expression; your data never leaves your computer.",
 };
 
 const nav = [
@@ -23,14 +23,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${mono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="border-b border-line bg-white/90 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <Logo />
-              <span className="text-lg">Bruhaspathi</span>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+            <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <BrandMark />
             </Link>
-            <nav className="flex items-center gap-1 text-sm">
+            <nav className="-mx-2 flex items-center gap-1 text-sm sm:mx-0">
               {nav.map((n) => (
-                <Link key={n.href} href={n.href} className="rounded-md px-3 py-1.5 text-muted hover:bg-brand-50 hover:text-ink">
+                <Link key={n.href} href={n.href} className="rounded-md px-2 py-1.5 text-muted hover:bg-brand-50 hover:text-ink sm:px-3">
                   {n.label}
                 </Link>
               ))}
@@ -41,8 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-16 border-t border-line bg-white">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm text-muted sm:grid-cols-3">
             <div>
-              <div className="font-semibold text-ink">Bruhaspathi</div>
-              <p className="mt-1">Life-science tools and live classes for labs, clinicians and students.</p>
+              <div className="font-semibold text-ink">Bruhaspathi Institute of Biosciences</div>
+              <p className="mt-0.5 text-xs tracking-wide text-tagline">Inspire · Inquire · Innovate</p>
+              <p className="mt-2">Life-science tools and live classes for labs, clinicians and students.</p>
             </div>
             <div className="flex flex-col gap-1">
               <Link href="/tools/sequence" className="hover:text-ink">Sequence toolkit</Link>
@@ -61,14 +61,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   );
 }
 
-function Logo() {
-  // A stylised double helix inside a circle
+function BrandMark() {
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="var(--color-brand-600)" />
-      <path d="M11 6c0 7 10 7 10 10s-10 3-10 10" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M21 6c0 7-10 7-10 10s10 3 10 10" stroke="#a9d6d0" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M13 10h6M13 22h6" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-mark.webp" alt="" width={44} height={42} className="h-9 w-auto sm:h-11" />
+      <span className="flex flex-col leading-none">
+        <span className="text-lg font-semibold tracking-[0.06em] whitespace-nowrap text-brand-500 uppercase sm:text-xl">Bruhaspathi</span>
+        <span className="mt-1 text-[10px] font-medium tracking-[0.12em] whitespace-nowrap text-brand-700 uppercase">Institute of Biosciences</span>
+      </span>
+    </>
   );
 }

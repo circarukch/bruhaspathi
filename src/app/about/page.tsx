@@ -5,9 +5,12 @@ export const metadata: Metadata = { title: "About and methods" };
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 text-[15px] leading-relaxed">
-      <h1 className="text-3xl font-semibold tracking-tight">About Bruhaspathi</h1>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-full.webp" alt="Bruhaspathi Institute of Biosciences logo" width={516} height={520} className="mb-6 w-48" />
+      <h1 className="text-3xl font-semibold tracking-tight">About Bruhaspathi Institute of Biosciences</h1>
+      <p className="mt-1 text-sm tracking-[0.14em] text-tagline uppercase">Inspire · Inquire · Innovate</p>
       <p className="mt-3 text-muted">
-        Bruhaspathi builds practical life-science software for hospital and private laboratories, clinicians, researchers
+        Bruhaspathi Institute of Biosciences builds practical life-science software for hospital and private laboratories, clinicians, researchers
         and students, together with live classes that teach the science behind it.
       </p>
 

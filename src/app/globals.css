@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eef6f5;
-  --color-brand-100: #d5ebe8;
-  --color-brand-200: #a9d6d0;
-  --color-brand-500: #1f8a7e;
-  --color-brand-600: #17706a;
-  --color-brand-700: #135a56;
-  --color-brand-900: #0b3533;
-  --color-ink: #16202a;
-  --color-muted: #5b6672;
-  --color-line: #e3e7eb;
-  --color-paper: #f7f8f6;
+  /* Brand palette from the Bruhaspathi Institute of Biosciences logo */
+  --color-brand-50: #fdf3ea;
+  --color-brand-100: #fbe3cf;
+  --color-brand-200: #f4c39d;
+  --color-brand-500: #d35b05; /* logo orange (wordmark, book) */
+  --color-brand-600: #b54d04; /* buttons: white text passes 4.5:1 */
+  --color-brand-700: #963f03;
+  --color-brand-900: #4a2410;
+  --color-leaf-50: #edf5ee;
+  --color-leaf-100: #d3e7d5;
+  --color-leaf-600: #145616; /* logo green mat */
+  --color-leaf-800: #134415;
+  --color-leaf-900: #0d300f;
+  --color-bark: #543322; /* logo brown */
+  --color-tagline: #84643b;
+  --color-ink: #1f1a16;
+  --color-muted: #66605a;
+  --color-line: #e8e2dc;
+  --color-paper: #faf8f5;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
